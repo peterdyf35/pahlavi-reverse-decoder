@@ -1,0 +1,298 @@
+[
+ {
+  "word": "pad",
+  "spelling": "pd",
+  "pred": "فلاا",
+  "lp": -0.282,
+  "ref": "فل‌ا‌ا‌",
+  "match": true
+ },
+ {
+  "word": "nām",
+  "spelling": "nʾm",
+  "pred": "غم",
+  "lp": -0.45,
+  "ref": "فقثم",
+  "match": false
+ },
+ {
+  "word": "ud",
+  "spelling": "ʾwd",
+  "pred": "ا",
+  "lp": -0.398,
+  "ref": "ا‌",
+  "match": true
+ },
+ {
+  "word": "nērōg",
+  "spelling": "nyrwg",
+  "pred": "ائجای",
+  "lp": -0.334,
+  "ref": "ا‌ئجا‌ی‌",
+  "match": true
+ },
+ {
+  "word": "ud",
+  "spelling": "ʾwd",
+  "pred": "ا",
+  "lp": -0.398,
+  "ref": "ا‌",
+  "match": true
+ },
+ {
+  "word": "ayārīh",
+  "spelling": "ʾyʾryyh",
+  "pred": "غصقبغجصقث",
+  "lp": -0.106,
+  "ref": "غصقب‌غجصقث",
+  "match": true
+ },
+ {
+  "word": "ī",
+  "spelling": "Y",
+  "pred": ":",
+  "lp": -0.062,
+  "ref": ":",
+  "match": true
+ },
+ {
+  "word": "dādār",
+  "spelling": "dʾdʾr",
+  "pred": "صتغج",
+  "lp": -0.131,
+  "ref": "صـت‌غج",
+  "match": true
+ },
+ {
+  "word": "ohrmazd",
+  "spelling": "ʾwhrmyzd",
+  "pred": "غآغآسغ",
+  "lp": -0.097,
+  "ref": "غآغآسغ",
+  "match": true
+ },
+ {
+  "word": "ud",
+  "spelling": "ʾwd",
+  "pred": "ا",
+  "lp": -0.398,
+  "ref": "ا‌",
+  "match": true
+ },
+ {
+  "word": "amahraspandān",
+  "spelling": "ʾmhrʾspʾn",
+  "pred": "غمقثآضلاصقثآ",
+  "lp": -0.288,
+  "ref": "غمقثآ‌ضل‌ا‌صقثآ‌ا‌",
+  "match": false
+ },
+ {
+  "word": "xwadāyān",
+  "spelling": "xwdʾyʾn",
+  "pred": "غآتغصقثآ",
+  "lp": -0.254,
+  "ref": "غآ‌ت‌غصقثآ‌",
+  "match": true
+ },
+ {
+  "word": "hudahišn",
+  "spelling": "hwdhyšn",
+  "pred": "غآسغئفقثآ",
+  "lp": -0.334,
+  "ref": "غآ‌صقثفقثآ‌",
+  "match": false
+ },
+ {
+  "word": "ud",
+  "spelling": "ʾwd",
+  "pred": "ا",
+  "lp": -0.398,
+  "ref": "ا‌",
+  "match": true
+ },
+ {
+  "word": "hamāg",
+  "spelling": "hmʾg",
+  "pred": "غی",
+  "lp": -0.177,
+  "ref": "غشغی‌",
+  "match": false
+ },
+ {
+  "word": "yazadān",
+  "spelling": "yzdʾn",
+  "pred": "صقثآ",
+  "lp": -0.07,
+  "ref": "صـقثآا",
+  "match": false
+ },
+ {
+  "word": "ī",
+  "spelling": "Y",
+  "pred": ":",
+  "lp": -0.062,
+  "ref": ":",
+  "match": true
+ },
+ {
+  "word": "mēnōgān",
+  "spelling": "mynwgʾn",
+  "pred": "سثآاصقثآ",
+  "lp": -0.253,
+  "ref": "سثآ‌ا‌صقثآ‌",
+  "match": true
+ },
+ {
+  "word": "ud",
+  "spelling": "ʾwd",
+  "pred": "ا",
+  "lp": -0.398,
+  "ref": "ا‌",
+  "match": true
+ },
+ {
+  "word": "yazadān",
+  "spelling": "yzdʾn",
+  "pred": "صقثآ",
+  "lp": -0.07,
+  "ref": "صـقثآا",
+  "match": false
+ },
+ {
+  "word": "ī",
+  "spelling": "Y",
+  "pred": ":",
+  "lp": -0.062,
+  "ref": ":",
+  "match": true
+ },
+ {
+  "word": "gētīgān",
+  "spelling": "gytygʾn",
+  "pred": "ئصتخقثآ",
+  "lp": -0.218,
+  "ref": "ئصت‌خقثآ‌",
+  "match": true
+ },
+ {
+  "word": "pad",
+  "spelling": "pd",
+  "pred": "فلاا",
+  "lp": -0.282,
+  "ref": "فل‌ا‌ا‌",
+  "match": true
+ },
+ {
+  "word": "nēk",
+  "spelling": "nyk",
+  "pred": "ثآی",
+  "lp": -0.923,
+  "ref": "ا‌ثآ‌ی‌",
+  "match": false
+ },
+ {
+  "word": "ǰahišn",
+  "spelling": "jhyšn",
+  "pred": "صقآفقثآ",
+  "lp": -0.17,
+  "ref": "صقثفقثآ‌ا‌",
+  "match": false
+ },
+ {
+  "word": "xūb",
+  "spelling": "xwb",
+  "pred": "فلا",
+  "lp": -0.486,
+  "ref": "غآ‌فل‌",
+  "match": false
+ },
+ {
+  "word": "murwāg",
+  "spelling": "mwrwʾ",
+  "pred": "هجاغج",
+  "lp": -0.524,
+  "ref": "ه‌جا‌غی‌",
+  "match": false
+ },
+ {
+  "word": "bawād",
+  "spelling": "bwʾd",
+  "pred": "خقثآاخت",
+  "lp": -0.444,
+  "ref": "صقثآ‌ا‌ا‌خت‌ا‌",
+  "match": false
+ },
+ {
+  "word": "nibēsēm",
+  "spelling": "nbys",
+  "pred": "افلئ",
+  "lp": -1.087,
+  "ref": "ظ‌ت‌ثب‌ا‌ا‌م",
+  "match": false
+ },
+ {
+  "word": "dādestān",
+  "spelling": "dʾdystʾn",
+  "pred": "صتضتغآ",
+  "lp": -0.328,
+  "ref": "صقثآ‌غی‌ا‌",
+  "match": false
+ },
+ {
+  "word": "ī",
+  "spelling": "Y",
+  "pred": ":",
+  "lp": -0.062,
+  "ref": ":",
+  "match": true
+ },
+ {
+  "word": "mēnōg",
+  "spelling": "mywwg",
+  "pred": "سثآائ",
+  "lp": -0.05,
+  "ref": "سثآ‌ا‌ئ",
+  "match": true
+ },
+ {
+  "word": "ī",
+  "spelling": "Y",
+  "pred": ":",
+  "lp": -0.062,
+  "ref": ":",
+  "match": true
+ },
+ {
+  "word": "xrad",
+  "spelling": "xrd",
+  "pred": "نتا",
+  "lp": -0.316,
+  "ref": "غنت‌ا‌",
+  "match": false
+ },
+ {
+  "word": "pad",
+  "spelling": "pd",
+  "pred": "فلاا",
+  "lp": -0.282,
+  "ref": "فل‌ا‌ا‌",
+  "match": true
+ },
+ {
+  "word": "yazadān",
+  "spelling": "yzdʾn",
+  "pred": "صقثآ",
+  "lp": -0.07,
+  "ref": "صـقثآ",
+  "match": true
+ },
+ {
+  "word": "kām",
+  "spelling": "kʾm",
+  "pred": "غم",
+  "lp": -0.337,
+  "ref": "ی‌غم/",
+  "match": false
+ }
+]

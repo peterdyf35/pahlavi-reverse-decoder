@@ -1,0 +1,2 @@
+torch>=2.0  # CPU wheel is enough; install with the CPU index:
+# pip install torch --index-url https://download.pytorch.org/whl/cpu
