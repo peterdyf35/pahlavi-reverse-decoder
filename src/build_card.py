@@ -36,8 +36,12 @@ h1{font-family:sans-serif;font-size:20px;text-align:center;margin:4px 0 2px;}
 """ % font_b64
 
 
-def zwnj_join(s):
-    return ZWNJ.join(list(s))
+def display(s):
+    # Ham-dibirih draws U+200C (ZWNJ) as a VISIBLE thin vertical stroke
+    # (glyph 'zeronojoin', 1 contour, 45 units wide) -- it looks like an
+    # extra letter. Strip it for display only; the match count is already
+    # computed ZWNJ-insensitively and does not change.
+    return s.replace(ZWNJ, '')
 
 
 rows = [(0, 10), (10, 20), (20, 30), (30, 37)]
@@ -49,8 +53,8 @@ html = ['<!DOCTYPE html><html lang="fa"><head><meta charset="utf-8"><style>',
         f'(ترجمهٔ معکوس حرف‌به‌حرف: ۱۰/۳۷)</p>']
 for ri, (a, b) in enumerate(rows):
     chunk = preds[a:b]
-    ref = ' '.join(p['ref'] for p in chunk)
-    ren = ' '.join(zwnj_join(p['pred']) for p in chunk)
+    ref = ' '.join(display(p['ref']) for p in chunk)
+    ren = ' '.join(display(p['pred']) for p in chunk)
     trl = ' '.join(p['word'] for p in chunk)
     html.append(f'<div class="row"><div class="lbl">سطر {ri + 1} — مرجع پارسیگ</div>'
                 f'<div class="ref">{ref}</div>'
