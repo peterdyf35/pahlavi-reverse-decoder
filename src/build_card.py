@@ -25,23 +25,30 @@ font_b64 = base64.b64encode(font_path.read_bytes()).decode()
 CSS = """
 @font-face{font-family:"HamDib";src:url(data:font/ttf;base64,%s);}
 body{margin:0;background:#fff;font-family:"HamDib";direction:rtl;}
-.card{width:1240px;margin:0 auto;padding:18px 22px;}
+.card{width:1320px;margin:0 auto;padding:18px 22px;}
 h1{font-family:sans-serif;font-size:20px;text-align:center;margin:4px 0 2px;}
 .sub{font-family:sans-serif;font-size:13px;text-align:center;color:#555;margin:0 0 14px;}
 .row{border-top:1px solid #ddd;padding:10px 0 6px;}
 .lbl{font-family:sans-serif;font-size:12px;color:#888;text-align:right;}
-.ref{font-size:40px;line-height:1.5;text-align:right;}
-.ren{font-size:40px;line-height:1.5;text-align:right;color:#1a3a8a;}
+.ref{font-size:32px;line-height:1.5;text-align:right;font-feature-settings:"init" 0,"medi" 0,"fina" 0,"liga" 0,"rlig" 0,"calt" 0;}
+.ren{font-size:32px;line-height:1.5;text-align:right;color:#1a3a8a;font-feature-settings:"init" 0,"medi" 0,"fina" 0,"liga" 0,"rlig" 0,"calt" 0;}
 .trl{font-family:sans-serif;font-size:13px;color:#444;text-align:right;direction:ltr;}
 """ % font_b64
 
 
+TATWEEL = '\u0640'
+
+
 def display(s):
-    # Ham-dibirih draws U+200C (ZWNJ) as a VISIBLE thin vertical stroke
-    # (glyph 'zeronojoin', 1 contour, 45 units wide) -- it looks like an
-    # extra letter. Strip it for display only; the match count is already
-    # computed ZWNJ-insensitively and does not change.
-    return s.replace(ZWNJ, '')
+    # Display-only cleanup (the match count is already computed
+    # ZWNJ/tatweel-insensitively and does not change):
+    # - U+200C (ZWNJ): Ham-dibirih draws it as a VISIBLE thin vertical
+    #   stroke (glyph 'zeronojoin', 1 contour, 45 units wide) -- it looks
+    #   like an extra letter.
+    # - U+0640 (tatweel): elongation dash in the site's data, not a sign;
+    #   it renders as a long horizontal line inside words (dādār, yazadān).
+    # - '/': stray editorial mark at the end of the last word's Text (kām).
+    return s.replace(ZWNJ, '').replace(TATWEEL, '').replace('/', '')
 
 
 rows = [(0, 10), (10, 20), (20, 30), (30, 37)]
