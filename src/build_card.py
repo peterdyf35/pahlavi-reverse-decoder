@@ -25,30 +25,27 @@ font_b64 = base64.b64encode(font_path.read_bytes()).decode()
 CSS = """
 @font-face{font-family:"HamDib";src:url(data:font/ttf;base64,%s);}
 body{margin:0;background:#fff;font-family:"HamDib";direction:rtl;}
-.card{width:1320px;margin:0 auto;padding:18px 22px;}
+.card{width:1240px;margin:0 auto;padding:18px 22px;}
 h1{font-family:sans-serif;font-size:20px;text-align:center;margin:4px 0 2px;}
 .sub{font-family:sans-serif;font-size:13px;text-align:center;color:#555;margin:0 0 14px;}
 .row{border-top:1px solid #ddd;padding:10px 0 6px;}
 .lbl{font-family:sans-serif;font-size:12px;color:#888;text-align:right;}
-.ref{font-size:32px;line-height:1.5;text-align:right;font-feature-settings:"init" 0,"medi" 0,"fina" 0,"liga" 0,"rlig" 0,"calt" 0;}
-.ren{font-size:32px;line-height:1.5;text-align:right;color:#1a3a8a;font-feature-settings:"init" 0,"medi" 0,"fina" 0,"liga" 0,"rlig" 0,"calt" 0;}
+.ref{font-size:40px;line-height:1.5;text-align:right;}
+.ren{font-size:40px;line-height:1.5;text-align:right;color:#1a3a8a;font-feature-settings:"liga" 0,"rlig" 0;}
 .trl{font-family:sans-serif;font-size:13px;color:#444;text-align:right;direction:ltr;}
 """ % font_b64
 
 
 TATWEEL = '\u0640'
-
-
-def display(s):
-    # Display-only cleanup (the match count is already computed
-    # ZWNJ/tatweel-insensitively and does not change):
-    # - U+200C (ZWNJ): Ham-dibirih draws it as a VISIBLE thin vertical
-    #   stroke (glyph 'zeronojoin', 1 contour, 45 units wide) -- it looks
-    #   like an extra letter.
-    # - U+0640 (tatweel): elongation dash in the site's data, not a sign;
-    #   it renders as a long horizontal line inside words (dādār, yazadān).
-    # - '/': stray editorial mark at the end of the last word's Text (kām).
-    return s.replace(ZWNJ, '').replace(TATWEEL, '').replace('/', '')
+# Reference rows: the Pārsīg Text VERBATIM (with its ZWNJ, tatweel, '/') --
+# that is exactly how the site displays it, and the 22/37 card (message 726)
+# had it right. Do NOT strip anything from the reference.
+# Render rows: the model's plain codepoint strings. They are rendered with
+# ligatures off ("liga" 0, "rlig" 0 -- see .ren CSS) so lam+alef does not
+# merge into the Arabic lam-alef ligature, while cursive joining
+# (init/medi/fina) stays on. No ZWNJ is inserted: the font draws U+200C as
+# a visible thin stroke ('zeronojoin'), which is what produced the phantom
+# extra letter at the start of pad in the first place.
 
 
 rows = [(0, 10), (10, 20), (20, 30), (30, 37)]
@@ -60,8 +57,8 @@ html = ['<!DOCTYPE html><html lang="fa"><head><meta charset="utf-8"><style>',
         f'(ترجمهٔ معکوس حرف‌به‌حرف: ۱۰/۳۷)</p>']
 for ri, (a, b) in enumerate(rows):
     chunk = preds[a:b]
-    ref = ' '.join(display(p['ref']) for p in chunk)
-    ren = ' '.join(display(p['pred']) for p in chunk)
+    ref = ' '.join(p['ref'] for p in chunk)
+    ren = ' '.join(p['pred'] for p in chunk)
     trl = ' '.join(p['word'] for p in chunk)
     html.append(f'<div class="row"><div class="lbl">سطر {ri + 1} — مرجع پارسیگ</div>'
                 f'<div class="ref">{ref}</div>'
