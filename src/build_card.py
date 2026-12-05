@@ -33,6 +33,9 @@ h1{font-family:sans-serif;font-size:20px;text-align:center;margin:4px 0 2px;}
 .ref{font-size:40px;line-height:1.5;text-align:right;}
 .ren{font-size:40px;line-height:1.5;text-align:right;color:#1a3a8a;font-feature-settings:"liga" 0,"rlig" 0;}
 .trl{font-family:sans-serif;font-size:13px;color:#444;text-align:right;direction:ltr;}
+.w{display:inline-block;text-align:center;vertical-align:top;margin:0 5px;}
+.n{display:block;font-family:sans-serif;font-size:11px;color:#999;line-height:1.3;}
+.ren .n{color:#7a9bd6;}
 """ % font_b64
 
 
@@ -54,11 +57,16 @@ html = ['<!DOCTYPE html><html lang="fa"><head><meta charset="utf-8"><style>',
         '<h1>مینوی خرد — مقدمه، سطر ۰ — رندر Ham-dibirih (دیکودر معکوس)</h1>',
         f'<p class="sub">بالا: متن پارسیگ (Ham-dibirih) — پایین: خروجی دیکودر معکوس '
         f'(املای هیبرید v5 → کدپوینت، beam 5) — تطابق دقیق: {n_match}/37 '
-        f'(ترجمهٔ معکوس حرف‌به‌حرف: ۱۰/۳۷)</p>']
+        f'(ترجمهٔ معکوس حرف‌به‌حرف: ۱۰/۳۷) — شمارهٔ هر واژه بالای آن نوشته شده است</p>']
 for ri, (a, b) in enumerate(rows):
     chunk = preds[a:b]
-    ref = ' '.join(p['ref'] for p in chunk)
-    ren = ' '.join(p['pred'] for p in chunk)
+    # Numbered words (1-37, sequential across the whole line) so the user
+    # can refer to mistakes by number; the same index sits above the
+    # reference word and above the rendered word.
+    ref = ''.join(f'<span class="w"><span class="n">{a + i + 1}</span>'
+                  f'{p["ref"]}</span>' for i, p in enumerate(chunk))
+    ren = ''.join(f'<span class="w"><span class="n">{a + i + 1}</span>'
+                  f'{p["pred"]}</span>' for i, p in enumerate(chunk))
     trl = ' '.join(p['word'] for p in chunk)
     html.append(f'<div class="row"><div class="lbl">سطر {ri + 1} — مرجع پارسیگ</div>'
                 f'<div class="ref">{ref}</div>'
